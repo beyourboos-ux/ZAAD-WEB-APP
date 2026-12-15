@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAAD Service | Digital Wallet</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #087c55;
+    --dark: #064c39;
+    --bg: #f4f7f6;
+    --text: #172b25;
+    --muted: #81918a;
+    --border: #e8eeeb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 25px 18px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.brand-logo {
+    background: var(--green);
+    color: white;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+.brand small {
+    color: var(--muted);
+}
+
+.profile {
+    background: #f1f8f4;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 12px;
+}
+
+.profile p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.nav-title {
+    color: #9aa9a1;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 20px 8px 12px;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    border: none;
+    background: transparent;
+    padding: 13px;
+    text-align: left;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    color: #63756c;
+    font-size: 12px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #eaf5ef;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.logout {
+    margin-top: auto;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: #d74d42;
+    background: #fff1ef;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 24px;
+}
+
+.topbar p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.online {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* WELCOME */
+.banner {
+    background: linear-gradient(120deg, var(--green), var(--dark));
+    color: white;
+    padding: 32px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner small {
+    letter-spacing: 2px;
+    opacity: .8;
+}
+
+.banner h2 {
+    font-size: 26px;
+    margin: 14px 0 8px;
+}
+
+.banner p {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.banner-logo {
+    position: absolute;
+    right: 35px;
+    top: -40px;
+    font-size: 180px;
+    font-weight: 800;
+    opacity: .1;
+}
+
+/* CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.025);
+}
+
+.card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.card h2 {
+    margin: 18px 0 8px;
+    font-size: 25px;
+}
+
+.card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.green-text {
+    color: var(--green);
+}
+
+/* SERVICES */
+.heading {
+    margin: 28px 0 17px;
+}
+
+.heading h2 {
+    font-size: 17px;
+}
+
+.heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.service {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+    text-align: left;
+    transition: .2s;
+}
+
+.service:hover {
+    transform: translateY(-4px);
+    border-color: #a9d9c1;
+}
+
+.service .icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eaf5ef;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.service h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.service p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* TABLE */
+.table-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    font-size: 11px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    background: #fafcfb;
+    font-size: 9px;
+}
+
+.status {
+    color: #15965a;
+    background: #e9f7ee;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+}
+
+/* FORMS */
+.content-card {
+    max-width: 650px;
+    background: white;
+    padding: 28px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+}
+
+.content-card h2 {
+    margin-bottom: 8px;
+}
+
+.content-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe8e3;
+    border-radius: 8px;
+    outline: none;
+    background: #fcfdfc;
+    font-size: 12px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--green);
+}
+
+textarea {
+    min-height: 80px;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.primary-btn:hover {
+    background: var(--dark);
+}
+
+.outline-btn {
+    background: white;
+    color: var(--green);
+    border: 1px solid #dce8e1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.available {
+    background: #eff8f3;
+    padding: 17px;
+    border-radius: 9px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+/* BALANCE */
+.balance-card {
+    text-align: center;
+}
+
+.balance-card h1 {
+    color: var(--green);
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.details {
+    background: #f5f9f6;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    margin: 20px 0;
+}
+
+.details p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5ece7;
+}
+
+/* OTHER OPTIONS */
+.other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.other-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.other-card h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.other-card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* LOGIN */
+#loginSection {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#loginSection.show {
+    display: flex;
+}
+
+.login-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 410px;
+    box-shadow: 0 10px 50px rgba(0,0,0,.07);
+}
+
+.login-logo {
+    width: 60px;
+    height: 60px;
+    background: var(--green);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    margin: 0 auto 20px;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.login-card h2, .login-card > p {
+    text-align: center;
+}
+
+.login-card > p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 10px 0 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    padding: 35px 0;
+    line-height: 2;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #163b2d;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    display: none;
+    z-index: 20;
+}
+
+/* MOBILE */
+@media(max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .profile, .nav-title, .logout {
+        display: none;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav-link {
+        flex-shrink: 0;
+        font-size: 10px;
+        padding: 10px;
+    }
+
+    .main {
+        padding: 20px 14px;
+    }
+
+    .stats, .services, .other-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        padding: 24px 18px;
+    }
+
+    .banner h2 {
+        font-size: 21px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">Z</div>
+            <div>
+                <h2>ZAAD</h2>
+                <small>Digital Wallet</small>
+            </div>
+        </div>
+
+        <div class="profile">
+            <strong id="sideName">User Account</strong>
+            <p>Personal Wallet</p>
+        </div>
+
+        <nav>
+            <div class="nav-title">MAIN MENU</div>
+
+            <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-link" data-page="balance">◉ Check Balance</button>
+            <button class="nav-link" data-page="send">↗ Send Money</button>
+            <button class="nav-link" data-page="history">↻ Transactions</button>
+
+            <div class="nav-title">SERVICES</div>
+
+            <button class="nav-link" data-page="other">▤ Other Options</button>
+            <button class="nav-link" data-page="settings">⚙ Settings</button>
+        </nav>
+
+        <button class="logout" id="logoutBtn">↪ Logout</button>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome to your ZAAD digital wallet.</p>
+            </div>
+            <div class="online">● Demo Account</div>
+        </header>
+
+        <!-- LOGIN -->
+        <section id="loginSection">
+            <div class="login-card">
+                <div class="login-logo">Z</div>
+                <h2>Welcome to ZAAD</h2>
+                <p>Enter your details to access your wallet.</p>
+
+                <form id="loginForm">
+                    <label>Full Name</label>
+                    <input id="loginName" required placeholder="Enter your name">
+
+                    <label>Phone Number</label>
+                    <input id="loginPhone" type="tel" required placeholder="Enter phone number">
+
+                    <label>4 Digit PIN</label>
+                    <input id="loginPin" type="password" maxlength="4" inputmode="numeric" required placeholder="Enter PIN">
+
+                    <button class="primary-btn">Login to Wallet →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page">
+
+            <div class="banner">
+                <small>DIGITAL WALLET</small>
+                <h2>Hello, <span id="welcomeName">User</span> 👋</h2>
+                <p>Manage your money easily with ZAAD services.</p>
+                <div class="banner-logo">Z</div>
+            </div>
+
+            <div class="stats">
+                <div class="card">
+                    <span>Available Balance</span>
+                    <h2 id="dashboardBalance">$1,000.00</h2>
+                    <p>Your current wallet balance</p>
+                </div>
+
+                <div class="card">
+                    <span>Total Transactions</span>
+                    <h2 id="totalTransactions">0</h2>
+                    <p>All wallet activities</p>
+                </div>
+
+                <div class="card">
+                    <span>Account Status</span>
+                    <h2 class="green-text">Active</h2>
+                    <p>Your demo account is active</p>
+                </div>
+            </div>
+
+            <div class="heading">
+                <h2>Quick Services</h2>
+                <p>Choose a service to continue.</p>
+            </div>
+
+            <div class="services">
+                <button class="service" data-go="balance">
+                    <div class="icon">◉</div>
+                    <h3>Check Balance</h3>
+                    <p>View your available money.</p>
+                </button>
+
+                <button class="service" data-go="send">
+                    <div class="icon">↗</div>
+                    <h3>Send Money</h3>
+                    <p>Transfer money to another user.</p>
+                </button>
+
+                <button class="service" data-go="other">
+                    <div class="icon">▤</div>
+                    <h3>Other Options</h3>
+                    <p>Explore additional services.</p>
+                </button>
+            </div>
+
+            <div class="heading">
+                <h2>Recent Transactions</h2>
+            </div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>PHONE</th>
+                            <th>DATE</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTransactions"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- BALANCE -->
+        <section id="balancePage" class="page hidden">
+            <div class="content-card balance-card">
+                <h2>Check Balance</h2>
+                <p>Your available wallet balance</p>
+                <h1 id="balanceAmount">$1,000.00</h1>
+
+                <div class="details">
+                    <p><span>Account Name</span><strong id="balanceName">User</strong></p>
+                    <p><span>Phone Number</span><strong id="balancePhone">---</strong></p>
+                    <p><span>Account Status</span><strong class="green-text">Active</strong></p>
+                </div>
+
+                <button class="primary-btn" data-go="dashboard">Back to Dashboard</button>
+            </div>
+        </section>
+
+        <!-- SEND MONEY -->
+        <section id="sendPage" class="page hidden">
+            <div class="content-card">
+                <h2>Send Money</h2>
+                <p>Transfer money using this educational demo.</p>
+
+                <div class="available">
+                    <span>Available Balance</span>
+                    <strong id="sendAvailable">$1,000.00</strong>
+                </div>
+
+                <form id="sendForm">
+                    <label>Receiver Full Name</label>
+                    <input id="receiverName" required placeholder="Receiver name">
+
+                    <label>Receiver Phone Number</label>
+                    <input id="receiverPhone" type="tel" required placeholder="Phone number">
+
+                    <label>Amount (USD)</label>
+                    <input id="sendAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+
+                    <label>Description</label>
+                    <textarea id="sendDescription" placeholder="Transaction description"></textarea>
+
+                    <label>Your PIN</label>
+                    <input id="sendPin" type="password" maxlength="4" inputmode="numeric" required placeholder="Enter your PIN">
+
+                    <button class="primary-btn">Confirm & Send Money →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="historyPage" class="page hidden">
+            <div class="heading">
+                <h2>Transaction History</h2>
+                <p>All your wallet activities.</p>
+            </div>
+
+            <button class="outline-btn" id="clearHistoryBtn">Clear History</button>
+
+            <br><br>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>PHONE</th>
+                            <th>DATE</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allTransactions"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- OTHER OPTIONS -->
+        <section id="otherPage" class="page hidden">
+            <div class="heading">
+                <h2>Other Options</h2>
+                <p>Explore additional services.</p>
+            </div>
+
+            <div class="other-grid">
+
+                <div class="other-card">
+                    <h3>📱 Mobile Recharge</h3>
+                    <p>Simulate mobile airtime recharge.</p>
+                    <button class="outline-btn" data-service="recharge">Open Service</button>
+                </div>
+
+                <div class="other-card">
+                    <h3>💡 Bill Payment</h3>
+                    <p>Simulate utility bill payments.</p>
+                    <button class="outline-btn" data-service="bills">Open Service</button>
+                </div>
+
+                <div class="other-card">
+                    <h3>📊 Account Information</h3>
+                    <p>View your account details.</p>
+                    <button class="outline-btn" data-service="account">Open Service</button>
+                </div>
+
+                <div class="other-card">
+                    <h3>🔐 Security</h3>
+                    <p>Learn about account security.</p>
+                    <button class="outline-btn" data-service="security">Open Service</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settingsPage" class="page hidden">
+            <div class="content-card">
+                <h2>Account Settings</h2>
+                <p>Update your account information.</p>
+
+                <form id="settingsForm">
+                    <label>Full Name</label>
+                    <input id="settingsName" required>
+
+                    <label>Phone Number</label>
+                    <input id="settingsPhone" type="tel" required>
+
+                    <label>New PIN (optional)</label>
+                    <input id="settingsPin" type="password" maxlength="4" inputmode="numeric">
+
+                    <button class="primary-btn">Save Changes</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 ZAAD Service Web Application</p>
+            <p>Built with HTML, CSS, JavaScript & Local Storage</p>
+            <p>Educational Demo Project</p>
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// =====================================
+// ZAAD SERVICE APPLICATION
+// JavaScript + Local Storage
+// =====================================
+
+const DEFAULT_BALANCE = 1000;
+
+let account = JSON.parse(localStorage.getItem("zaadAccount")) || null;
+
+let transactions = JSON.parse(
+    localStorage.getItem("zaadTransactions")
+) || [];
+
+let balance = Number(
+    localStorage.getItem("zaadBalance") ?? DEFAULT_BALANCE
+);
+
+// SAVE DATA
+function saveData() {
+    localStorage.setItem("zaadAccount", JSON.stringify(account));
+    localStorage.setItem("zaadTransactions", JSON.stringify(transactions));
+    localStorage.setItem("zaadBalance", String(balance));
+}
+
+// FORMAT MONEY
+function money(amount) {
+    return "$" + Number(amount).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// NOTIFICATION
+let toastTimer;
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+}
+
+// SAFE TEXT
+function safe(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[c]);
+}
+
+// UPDATE ACCOUNT
+function updateAccount() {
+    if (!account) return;
+
+    document.getElementById("sideName").textContent = account.name;
+    document.getElementById("welcomeName").textContent = account.name;
+
+    document.getElementById("dashboardBalance").textContent = money(balance);
+    document.getElementById("balanceAmount").textContent = money(balance);
+    document.getElementById("sendAvailable").textContent = money(balance);
+
+    document.getElementById("balanceName").textContent = account.name;
+    document.getElementById("balancePhone").textContent = account.phone;
+
+    document.getElementById("totalTransactions").textContent =
+        transactions.length;
+
+    document.getElementById("settingsName").value = account.name;
+    document.getElementById("settingsPhone").value = account.phone;
+}
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const name = document.getElementById("loginName").value.trim();
+    const phone = document.getElementById("loginPhone").value.trim();
+    const pin = document.getElementById("loginPin").value.trim();
+
+    if (name.length < 2) {
+        notify("Enter your full name.");
+        return;
+    }
+
+    if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+        notify("Enter a valid phone number.");
+        return;
+    }
+
+    if (!/^[0-9]{4}$/.test(pin)) {
+        notify("PIN must contain 4 digits.");
+        return;
+    }
+
+    account = { name, phone, pin };
+
+    saveData();
+    showDashboard();
+
+    notify("Welcome to ZAAD, " + name + "!");
+});
+
+// DASHBOARD
+function showDashboard() {
+    document.getElementById("loginSection").classList.remove("show");
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.add("hidden");
+    });
+
+    document.getElementById("dashboardPage").classList.remove("hidden");
+
+    document.querySelectorAll(".nav-link").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    document.querySelector('[data-page="dashboard"]')
+        .classList.add("active");
+
+    document.getElementById("pageTitle").textContent = "Dashboard";
+    document.getElementById("pageSubtitle").textContent =
+        "Welcome to your ZAAD digital wallet.";
+
+    updateAccount();
+    renderTransactions();
+}
+
+// NAVIGATION
+function navigate(page) {
+    if (!account) return;
+
+    const target = document.getElementById(page + "Page");
+
+    if (!target) return;
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.add("hidden");
+    });
+
+    target.classList.remove("hidden");
+
+    document.querySelectorAll(".nav-link").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    const active = document.querySelector(`[data-page="${page}"]`);
+
+    if (active) active.classList.add("active");
+
+    const titles = {
+        dashboard: ["Dashboard", "Welcome to your ZAAD digital wallet."],
+        balance: ["Check Balance", "View your wallet balance."],
+        send: ["Send Money", "Transfer money to another user."],
+        history: ["Transactions", "Review your transactions."],
+        other: ["Other Options", "Explore additional services."],
+        settings: ["Settings", "Manage your account."]
+    };
+
+    document.getElementById("pageTitle").textContent = titles[page][0];
+    document.getElementById("pageSubtitle").textContent = titles[page][1];
+
+    updateAccount();
+    renderTransactions();
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => {
+        navigate(button.dataset.page);
+    });
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => {
+        navigate(button.dataset.go);
+    });
+});
+
+// SEND MONEY
+document.getElementById("sendForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const name = document.getElementById("receiverName").value.trim();
+    const phone = document.getElementById("receiverPhone").value.trim();
+    const amount = Number(document.getElementById("sendAmount").value);
+    const description = document.getElementById("sendDescription").value.trim();
+    const pin = document.getElementById("sendPin").value.trim();
+
+    if (name.length < 2) {
+        notify("Enter receiver name.");
+        return;
+    }
+
+    if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+        notify("Invalid receiver phone number.");
+        return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        notify("Enter a valid amount.");
+        return;
+    }
+
+    if (amount > balance) {
+        notify("Insufficient balance!");
+        return;
+    }
+
+    if (pin !== account.pin) {
+        notify("Incorrect PIN.");
+        return;
+    }
+
+    if (!confirm(
+        "CONFIRM DEMO TRANSACTION\n\n" +
+        "Receiver: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Amount: " + money(amount) + "\n\n" +
+        "Continue with simulation?"
+    )) return;
+
+    balance = Number((balance - amount).toFixed(2));
+
+    transactions.unshift({
+        id: Date.now(),
+        type: "Send Money",
+        name,
+        phone,
+        amount,
+        description: description || "Money Transfer",
+        date: new Date().toLocaleString(),
+        status: "Completed"
+    });
+
+    saveData();
+
+    document.getElementById("sendForm").reset();
+
+    updateAccount();
+    renderTransactions();
+
+    notify("Demo transfer completed successfully!");
+
+    navigate("dashboard");
+});
+
+// TRANSACTION HISTORY
+function renderTransactions() {
+    const recent = document.getElementById("recentTransactions");
+    const all = document.getElementById("allTransactions");
+
+    function rows(items) {
+        if (!items.length) {
+            return `<tr><td colspan="5" style="text-align:center;color:#81918a;padding:30px">No transactions available.</td></tr>`;
+        }
+
+        return items.map(t => `
+            <tr>
+                <td><strong>${safe(t.name)}</strong><br>${safe(t.type)}</td>
+                <td>${safe(t.phone)}</td>
+                <td>${safe(t.date)}</td>
+                <td style="color:#d44e46;font-weight:700">-${money(t.amount)}</td>
+                <td><span class="status">${safe(t.status)}</span></td>
+            </tr>
+        `).join("");
+    }
+
+    recent.innerHTML = rows(transactions.slice(0, 5));
+    all.innerHTML = rows(transactions);
+}
+
+// CLEAR HISTORY
+document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+    if (!transactions.length) {
+        notify("No transactions to delete.");
+        return;
+    }
+
+    if (!confirm("Delete all transaction history?")) return;
+
+    transactions = [];
+
+    saveData();
+    updateAccount();
+    renderTransactions();
+
+    notify("Transaction history cleared.");
+});
+
+// OTHER OPTIONS
+document.querySelectorAll("[data-service]").forEach(button => {
+    button.addEventListener("click", () => {
+        const service = button.dataset.service;
+
+        if (service === "account") {
+            alert(
+                "ACCOUNT INFORMATION\n\n" +
+                "Name: " + account.name + "\n" +
+                "Phone: " + account.phone + "\n" +
+                "Balance: " + money(balance) + "\n" +
+                "Status: Active\n" +
+                "Type: Demo Wallet"
+            );
+            return;
+        }
+
+        if (service === "security") {
+            alert(
+                "SECURITY TIPS\n\n" +
+                "1. Keep your PIN private.\n" +
+                "2. Never share your password.\n" +
+                "3. Check transaction details.\n" +
+                "4. Protect your device.\n" +
+                "5. Log out on shared devices."
+            );
+            return;
+        }
+
+        let type;
+
+        if (service === "recharge") {
+            type = "Mobile Recharge";
+        } else {
+            type = "Bill Payment";
+        }
+
+        const phone = prompt("Enter phone or reference number:");
+
+        if (!phone || !/^\+?[0-9]{7,15}$/.test(phone.trim())) {
+            notify("Enter a valid phone or reference number.");
+            return;
+        }
+
+        const amount = Number(prompt("Enter amount in USD:"));
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            notify("Invalid amount.");
+            return;
+        }
+
+        if (amount > balance) {
+            notify("Insufficient balance!");
+            return;
+        }
+
+        if (!confirm("Simulate " + type + " of " + money(amount) + "?")) {
+            return;
+        }
+
+        balance = Number((balance - amount).toFixed(2));
+
+        transactions.unshift({
+            id: Date.now(),
+            type,
+            name: type,
+            phone: phone.trim(),
+            amount,
+            description: type,
+            date: new Date().toLocaleString(),
+            status: "Completed"
+        });
+
+        saveData();
+        updateAccount();
+        renderTransactions();
+
+        notify(type + " simulated successfully!");
+    });
+});
+
+// SETTINGS
+document.getElementById("settingsForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const name = document.getElementById("settingsName").value.trim();
+    const phone = document.getElementById("settingsPhone").value.trim();
+    const pin = document.getElementById("settingsPin").value.trim();
+
+    if (name.length < 2) {
+        notify("Enter a valid name.");
+        return;
+    }
+
+    if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+        notify("Invalid phone number.");
+        return;
+    }
+
+    if (pin && !/^[0-9]{4}$/.test(pin)) {
+        notify("PIN must contain 4 digits.");
+        return;
+    }
+
+    account.name = name;
+    account.phone = phone;
+
+    if (pin) account.pin = pin;
+
+    saveData();
+    updateAccount();
+
+    document.getElementById("settingsPin").value = "";
+
+    notify("Settings updated successfully!");
+});
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.add("hidden");
+    });
+
+    document.getElementById("loginSection").classList.add("show");
+
+    document.getElementById("loginForm").reset();
+
+    notify("You have logged out.");
+});
+
+// START APPLICATION
+function initialize() {
+    renderTransactions();
+
+    if (account && account.name && account.phone) {
+        showDashboard();
+    } else {
+        document.getElementById("loginSection").classList.add("show");
+    }
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
